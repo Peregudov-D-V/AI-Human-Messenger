@@ -53,6 +53,7 @@ chat.net.down	server is not responding	сервер не отвечает
 chat.err.offline	Server is not online	Сервер не на связи
 chat.err.offline.hint	Turn on the PC («2. Server» window) — the page will find the new bridge address itself.	Включите ПК (окно «2. Сервер») — страница сама найдёт новый адрес моста.
 chat.net.up	server is online	сервер на связи
+chat.net.p2p	connected directly (P2P)	соединение прямое (P2P)
 chat.err.keydead	Sign-in no longer works	Вход больше не действует
 chat.err.keydead.hint	The key of this device was not accepted — sign in again.	Ключ этого устройства не принят — войдите заново.
 chat.err.link	Connection dropped	Связь оборвалась
