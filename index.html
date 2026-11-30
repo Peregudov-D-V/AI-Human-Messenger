@@ -309,7 +309,14 @@ function api(path, opt) {
 
 function apiHttp(m, path, body, opt, ms) {
   var h = Object.assign({ 'Authorization': 'Bearer ' + tok }, opt.headers || {});
-  return fetchJSON(base + path, { method: m, headers: h, body: body }, ms);
+  return fetchJSON(base + path, { method: m, headers: h, body: body }, ms).then(function (r) {
+    // туннель может зарубить предварительный запрос CORS (бывает у localhost.run) —
+    // повторяем без своего заголовка, токен уходит в адрес: сервер понимает оба способа
+    if (r.status !== 0) return r;
+    var sep = path.indexOf('?') >= 0 ? '&' : '?';
+    var hh = Object.assign({}, opt.headers || {});
+    return fetchJSON(base + path + sep + 'tk=' + encodeURIComponent(tok), { method: m, headers: hh, body: body }, ms);
+  });
 }
 function post(path, obj, ms) {
   return api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
