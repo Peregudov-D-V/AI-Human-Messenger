@@ -921,7 +921,16 @@ function pruneCache() {
 // Общий код — в шаблоне (/ui/ui.js, UI.bridges). Здесь только имена, которыми зовёт страница.
 // Сервер держит два туннеля; страница замеряет оба и берёт самый быстрый, а при обрыве
 // (findLive зовётся снова) перемеряет адреса и переключается.
-var BR = UI.bridges({ repo: REPO, memKey: URLKEY, staleMin: STALE_MIN, local: LOCAL });
+// подсказка из адреса (?u=…): так страница, уже нашедшая мост, передаёт его другим
+function hintUrl() {
+  var m = /[?&]u=([^&]+)/.exec(location.search);
+  if (!m) return '';
+  var u = '';
+  try { u = decodeURIComponent(m[1]); } catch (e) { return ''; }
+  u = u.replace(/\/+$/, '');
+  return /^https:\/\//.test(u) ? u : '';
+}
+var BR = UI.bridges({ repo: REPO, memKey: URLKEY, staleMin: STALE_MIN, local: LOCAL, hint: hintUrl });
 function statusList() { return BR.list(); }
 function ping(url) { return BR.ping(url).then(function (ms) { return ms > 0; }); }
 function findLive() { return BR.fastest().then(function (b) { return b.url; }); }
