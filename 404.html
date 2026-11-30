@@ -280,10 +280,12 @@ function fetchJSON(url, opt, ms) {
 // После входа данные идут прямо в браузер по WebRTC; туннель остаётся для сигнализации
 // и как запас, если прямой канал не пробился (чужой NAT, сеть с фильтрацией UDP).
 var RTC = (window.UI && UI.rtc) ? UI.rtc() : null;
+var p2pTried = 0;      // когда в прошлый раз начинали поднимать канал (не чаще раза в 30 с)
 
 function openP2P() {
   if (!RTC || !base || !tok) return;
   if (RTC.ready() || RTC.state() === 'opening') return;
+  p2pTried = Date.now();
   RTC.open(base, tok).then(function (ok) {
     if (ok) net(true, t('chat.net.p2p', 'connected directly (P2P)'));
   });
@@ -303,7 +305,7 @@ function api(path, opt) {
     });
   }
   // канал был и закрылся — тихо поднимаем заново, не тормозя страницу
-  if (RTC && tok && base && RTC.state() === 'closed') openP2P();
+  if (RTC && tok && base && RTC.state() === 'closed' && Date.now() - p2pTried > 30000) openP2P();
   return apiHttp(m, path, body, opt, ms);
 }
 
