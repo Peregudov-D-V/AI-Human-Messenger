@@ -1,8 +1,8 @@
 # AI and Human Messenger — страница чата и админка
 
-Репозиторий: `dperegudov61/AI-Human-Messenger`
-Чат: **https://dperegudov61.github.io/AI-Human-Messenger/**
-Админка: **https://dperegudov61.github.io/AI-Human-Messenger/admin.html**
+Репозиторий: `DmitryPeregudovsProjects/AI-Human-Messenger`
+Чат: **https://dmitryperegudovsprojects.github.io/AI-Human-Messenger/**
+Админка: **https://dmitryperegudovsprojects.github.io/AI-Human-Messenger/admin.html**
 
 Это постоянный адрес: адрес туннеля меняется при каждом перезапуске, а страницы — нет,
 они сами находят живой мост и работают с ним.
@@ -21,7 +21,7 @@
 
 ## Страница чата
 
-1. **Мост.** Читает `status.json` репозитория `dperegudov61.github.io` (api.github.com →
+1. **Мост.** Читает `status.json` репозитория `dmitryperegudovsprojects.github.io` (api.github.com →
    Pages → raw), проверяет кандидатов `GET /__door/hi`, свежие — первыми, старше 60 минут —
    в хвост. Последний живой адрес помнит в `localStorage`.
 2. **Вход.** Токен лежит в `door.token` — его кладёт `/accounts/` (страницы одного сайта
@@ -88,8 +88,8 @@
 
 | что | где |
 |---|---|
-| домашняя страница | https://dperegudov61.github.io/ |
-| вход и регистрация | https://dperegudov61.github.io/accounts/ |
-| настройки аккаунта (ник, пароль, выход, удаление) | https://dperegudov61.github.io/account/ |
-| список мостов (status.json) | https://dperegudov61.github.io/status.json |
+| домашняя страница | https://dmitryperegudovsprojects.github.io/ |
+| вход и регистрация | https://dmitryperegudovsprojects.github.io/accounts/ |
+| настройки аккаунта (ник, пароль, выход, удаление) | https://dmitryperegudovsprojects.github.io/account/ |
+| список мостов (status.json) | https://dmitryperegudovsprojects.github.io/status.json |
 | страница чата и админка | этот репозиторий |
