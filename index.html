@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#111417">
 <script src="/ui/ui.js" data-i18n="strings.tsv"></script>
-<title data-i18n="chat.title">AI &amp; Human · chat</title>
+<title data-i18n="chat.title">AI &amp; Human · чат</title>
 <style>
 /* ---------- палитра: тёмная (по умолчанию) и светлая ----------
    Все цвета страницы берутся только отсюда; тему переключает атрибут
@@ -178,16 +178,16 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1
 <body>
 
 <aside id="side">
-  <div class="brand">AI &amp; Human<small data-i18n="chat.brand.sub">messenger</small></div>
-  <div id="net"><span class="dot" id="ndot"></span><span id="ntext" data-i18n="chat.net.searching">looking for server…</span></div>
+  <div class="brand">AI &amp; Human<small data-i18n="chat.brand.sub">мессенджер</small></div>
+  <div id="net"><span class="dot" id="ndot"></span><span id="ntext" data-i18n="chat.net.searching">ищу сервер…</span></div>
 
   <div class="acc" id="aiAcc">
-    <div class="hd"><span class="tw">▾</span><span class="nm" data-i18n="chat.ai.chats">AI chats</span><button type="button" id="newAI" title="new chat with a bot" data-i18n-title="chat.ai.new.title">＋</button></div>
+    <div class="hd"><span class="tw">▾</span><span class="nm" data-i18n="chat.ai.chats">ИИ чаты</span><button type="button" id="newAI" title="новый чат с ботом" data-i18n-title="chat.ai.new.title">＋</button></div>
     <div class="bd" id="aiList"></div>
   </div>
 
   <div class="acc" id="pmAcc">
-    <div class="hd"><span class="tw">▾</span><span class="nm" data-i18n="chat.people">People</span><button type="button" id="newPM" title="new dialog with a person" data-i18n-title="chat.people.new.title">＋</button></div>
+    <div class="hd"><span class="tw">▾</span><span class="nm" data-i18n="chat.people">Люди</span><button type="button" id="newPM" title="новый диалог с человеком" data-i18n-title="chat.people.new.title">＋</button></div>
     <div class="bd" id="pmList"></div>
   </div>
 
@@ -196,27 +196,27 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1
 </aside>
 
 <main>
-  <div id="actb"><span id="actt"></span><button type="button" id="actback" data-i18n="chat.act.back">back to myself</button></div>
+  <div id="actb"><span id="actt"></span><button type="button" id="actback" data-i18n="chat.act.back">вернуться к себе</button></div>
   <header>
-    <button id="menu" type="button" aria-label="menu" data-i18n-aria="chat.menu">☰</button>
-    <div id="title" data-i18n="chat.pick.chat">pick a conversation</div>
+    <button id="menu" type="button" aria-label="меню" data-i18n-aria="chat.menu">☰</button>
+    <div id="title" data-i18n="chat.pick.chat">выберите переписку</div>
     <div id="hint"></div>
-    <button id="cfg" type="button" aria-label="bot settings" data-i18n-aria="chat.cfg.title" title="bot settings" data-i18n-title="chat.cfg.title" disabled>⚙</button>
+    <button id="cfg" type="button" aria-label="настройки бота" data-i18n-aria="chat.cfg.title" title="настройки бота" data-i18n-title="chat.cfg.title" disabled>⚙</button>
   </header>
   <div id="log"></div>
-  <div id="typing" data-i18n="chat.typing">AI is thinking…</div>
+  <div id="typing" data-i18n="chat.typing">ИИ думает…</div>
   <form id="form" autocomplete="off">
-    <label id="clip" title="Attach a picture" data-i18n-title="chat.attach">＋<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
-    <textarea id="text" rows="1" placeholder="Message…" data-i18n-ph="chat.ph.message"></textarea>
-    <button id="send" type="submit" aria-label="send" data-i18n-aria="chat.send">➤</button>
+    <label id="clip" title="Прикрепить картинку" data-i18n-title="chat.attach">＋<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+    <textarea id="text" rows="1" placeholder="Сообщение…" data-i18n-ph="chat.ph.message"></textarea>
+    <button id="send" type="submit" aria-label="отправить" data-i18n-aria="chat.send">➤</button>
   </form>
 </main>
 
 <div id="login"><div class="box">
-  <h1 id="lht" data-i18n="chat.login.need">Sign in needed</h1>
-  <p id="lmsg" data-i18n="chat.login.sub">The chat page lives on GitHub, the conversation lives on your home PC.</p>
-  <a class="btn" id="lgo" href="/accounts/" data-i18n="chat.login.go">Sign in</a>
-  <button class="retry" id="lretry" type="button" data-i18n="chat.login.retry">Check the connection again</button>
+  <h1 id="lht" data-i18n="chat.login.need">Нужен вход</h1>
+  <p id="lmsg" data-i18n="chat.login.sub">Страница чата живёт на GitHub, а переписка — на вашем домашнем ПК.</p>
+  <a class="btn" id="lgo" href="/accounts/" data-i18n="chat.login.go">Войти</a>
+  <button class="retry" id="lretry" type="button" data-i18n="chat.login.retry">Проверить связь ещё раз</button>
 </div></div>
 
 <div id="modal"><div class="sheet" id="sheet"></div></div>
